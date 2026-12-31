@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Navidad y Próspero Año Nuevo 🎄✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #23395d 0%, #0f172a 58%, #050811 100%);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      position: relative;
+      transition: background 0.8s ease;
+    }
+
+    body.fireworks-mode {
+      background: radial-gradient(circle at 50% 12%, #311042 0%, #120b24 55%, #05030c 100%);
+    }
+
+    .yt-player-wrap {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      bottom: 0;
+      right: 0;
+      overflow: hidden;
+    }
+
+    .top-controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 150;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      color: #fef3c7;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(255, 209, 102, 0.75);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.playing {
+      border-color: #ffd166;
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.35);
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    body.fireworks-mode #fireworksCanvas {
+      opacity: 1;
+    }
+
+    .shooting-stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 248, 220, 0.95), rgba(255, 209, 102, 0.35), transparent);
+      border-radius: 999px;
+      opacity: 0;
+      transform: rotate(-28deg);
+      animation: shootStar 7s ease-in-out infinite;
+    }
+
+    .shooting-star:nth-child(2) { top: 22%; left: 72%; animation-delay: 2.6s; }
+    .shooting-star:nth-child(3) { top: 38%; left: 48%; animation-delay: 5.1s; }
+    body.fireworks-mode .shooting-star { animation-duration: 4.5s; }
+
+    @keyframes shootStar {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-28deg) scale(0.7); }
+      8% { opacity: 0.95; }
+      22% { opacity: 0; transform: translate(-260px, 135px) rotate(-28deg) scale(1.1); }
+      100% { opacity: 0; transform: translate(-260px, 135px) rotate(-28deg) scale(1.1); }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -12px;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+      transition: opacity 0.5s ease;
+    }
+
+    body.fireworks-mode .snowflake { opacity: 0.12 !important; }
+
+    @keyframes fall {
+      to { transform: translateY(108vh) rotate(360deg); }
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 200;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: confettiDrop 1.8s ease-out forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(720deg) scale(0.7); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 6.8vw, 4.4rem);
+      color: #ffd166;
+      text-shadow: 0 0 22px rgba(255, 209, 102, 0.55);
+      line-height: 1.08;
+    }
+
+    .new-year {
+      font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fef3c7;
+      background: linear-gradient(90deg, rgba(255,209,102,0.12), rgba(255,209,102,0.28), rgba(255,209,102,0.12));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.18);
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+
+    .progress-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fde68a;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 0 14px rgba(255, 209, 102, 0.12);
+    }
+
+    .progress-chip.complete {
+      color: #fef9c3;
+      background: rgba(180, 83, 9, 0.35);
+      border-color: #ffd166;
+    }
+
+    .tree-stage {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .tree-svg {
+      width: min(370px, 88vw);
+      height: auto;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.55));
+      z-index: 2;
+    }
+
+    .tree-light {
+      animation: pulseLight 1.3s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pulseLight {
+      0% { opacity: 0.35; filter: brightness(0.8); }
+      100% { opacity: 1; filter: brightness(1.65) drop-shadow(0 0 6px currentColor); }
+    }
+
+    .star-glow {
+      animation: starPulse 1.8s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes starPulse {
+      from { transform: scale(0.95); filter: drop-shadow(0 0 8px #ffd166); }
+      to { transform: scale(1.12); filter: drop-shadow(0 0 22px #ffbe0b); }
+    }
+
+    .snow-ground {
+      width: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+      border-radius: 50% 50% 24px 24px / 28px 28px 18px 18px;
+      padding: 26px 18px 22px;
+      margin-top: -26px;
+      box-shadow: 0 -6px 24px rgba(255, 255, 255, 0.25), inset 0 4px 12px rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 3;
+    }
+
+    .gifts-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .secret-gift-wrap {
+      margin-top: 14px;
+      display: none;
+      justify-content: center;
+    }
+
+    .secret-gift-wrap.unlocked {
+      display: flex;
+      animation: popIn 0.45s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .gift-box-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      position: relative;
+    }
+
+    .gift-box-btn:not(.opened):hover {
+      transform: translateY(-7px) scale(1.04);
+      filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.78));
+    }
+
+    .gift-box-btn.opened:hover { transform: translateY(-4px); }
+
+    .gift-box { position: relative; width: 78px; height: 64px; }
+
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -4px;
+      width: 86px;
+      height: 19px;
+      border-radius: 5px;
+      background: var(--gift-color, #dc2626);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transform-origin: left bottom;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      z-index: 3;
+    }
+
+    .gift-lid::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 100%;
+      background: var(--ribbon-color, #ffd166);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+      z-index: 4;
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 78px;
+      height: 49px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(135deg, var(--gift-color, #dc2626), var(--gift-dark, #991b1b));
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.32);
+      z-index: 2;
+    }
+
+    .gift-body::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 100%;
+      background: var(--ribbon-color, #ffd166);
+    }
+
+    .gift-box-btn.opened .gift-lid {
+      transform: translate(-14px, -30px) rotate(-38deg);
+      opacity: 0.85;
+    }
+
+    .gift-box-btn.opened .gift-bow {
+      transform: translate(-95%, -34px) rotate(-35deg);
+      opacity: 0;
+    }
+
+    .gift-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .gift-box-btn.opened .gift-tag::after { content: ' ✓'; color: #16a34a; }
+
+    .action-buttons {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-letter, .btn-album {
+      border: none;
+      padding: 13px 26px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-letter {
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
+    }
+
+    .btn-album {
+      background: rgba(255, 209, 102, 0.16);
+      color: #fef3c7;
+      border: 1px solid rgba(255, 209, 102, 0.55);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-letter:hover, .btn-album:hover { transform: translateY(-3px) scale(1.03); }
+
+    .btn-letter.ready-pulse {
+      animation: letterPulse 1.9s ease-in-out infinite;
+      border: 1px solid rgba(255, 209, 102, 0.75);
+    }
+
+    @keyframes letterPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45), 0 0 0 0 rgba(255, 209, 102, 0.45); }
+      50% { box-shadow: 0 12px 32px rgba(225, 29, 72, 0.7), 0 0 0 10px rgba(255, 209, 102, 0); }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 100;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .letter-card, .reward-card, .album-card {
+      color: #2b2d42;
+      width: 100%;
+      border-radius: 20px;
+      position: relative;
+      transform: translateY(28px) scale(0.94);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .letter-card,
+    .modal-overlay.open .reward-card,
+    .modal-overlay.open .album-card { transform: translateY(0) scale(1); }
+
+    .letter-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #f9f0dc 100%);
+      max-width: 540px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      border: 2px solid #e6ccb2;
+      text-align: left;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .letter-card h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: #b5171e;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .letter-divider {
+      text-align: center;
+      color: #c28b3b;
+      font-size: 0.95rem;
+      letter-spacing: 8px;
+      margin-bottom: 18px;
+    }
+
+    .letter-card p { font-size: 0.98rem; line-height: 1.88; margin-bottom: 16px; color: #3d405b; }
+    .signature { text-align: right; margin-top: 22px; font-weight: 600; color: #b5171e; }
+    .signature span { display: block; font-family: 'Great Vibes', cursive; font-size: 1.85rem; color: #2b2d42; }
+
+    .reward-card {
+      background: linear-gradient(160deg, #fffdf9 0%, #ffe8ec 100%);
+      max-width: 420px;
+      padding: 34px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      border: 3px dashed #e11d48;
+      text-align: center;
+    }
+
+    .reward-emoji { font-size: 3.3rem; margin-bottom: 8px; }
+    .reward-badge {
+      display: inline-block;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .reward-stamp { font-size: 0.76rem; color: #9f1239; opacity: 0.85; margin-bottom: 10px; font-weight: 500; }
+    .reward-card h3 { font-size: 1.55rem; color: #9f1239; margin-bottom: 10px; }
+    .reward-card p { font-size: 0.95rem; line-height: 1.65; color: #3d405b; margin-bottom: 16px; }
+    .reward-code {
+      background: rgba(225, 29, 72, 0.08);
+      border: 1px solid rgba(225, 29, 72, 0.28);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #9f1239;
+      margin-bottom: 12px;
+    }
+
+    .copy-coupon-btn {
+      background: #9f1239;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Álbum polaroid */
+    .album-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f5efe4 100%);
+      max-width: 480px;
+      padding: 28px 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.68);
+      border: 2px solid #e6ccb2;
+      text-align: center;
+    }
+
+    .album-card h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #9f1239;
+      margin-bottom: 12px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 18px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      margin: 0 auto 14px;
+      max-width: 340px;
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fde68a, #fecdd3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-fallback {
+      padding: 16px;
+      color: #7f1d1d;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .polaroid-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .album-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .album-nav button {
+      background: #9f1239;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .album-counter { font-size: 0.82rem; font-weight: 600; color: #64748b; }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.7rem;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .close-btn:hover { color: #e11d48; }
+
+    .hearts { text-align: center; font-size: 1.35rem; margin-top: 10px; letter-spacing: 6px; }
+
+    @media (max-width: 520px) {
+      .letter-card { padding: 30px 20px; }
+      .letter-card p { font-size: 0.95rem; line-height: 1.92; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shooting-stars" aria-hidden="true">
+    <div class="shooting-star" style="top: 14%; left: 86%;"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+  </div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <div class="top-controls">
+    <button class="pill-btn" id="sceneToggle" type="button" aria-pressed="false">
+      <span>🎆</span>
+      <span id="sceneLabel">Fuegos artificiales</span>
+    </button>
+    <button class="pill-btn" id="musicToggle" type="button" aria-pressed="false" title="Reproducir o pausar música">
+      <span id="musicIcon">♪</span>
+      <span id="musicLabel">I Like Me Better</span>
+    </button>
+  </div>
+
+  <div class="yt-player-wrap">
+    <div id="ytPlayer"></div>
+  </div>
+
+  <div class="container">
+    <div>
+      <h1>Feliz Navidad, mi amor</h1>
+      <div class="new-year">✨ Y un próspero Año Nuevo juntos ✨</div>
+      <p class="subtitle">Toca cada regalo bajo el árbol para abrirlo y leer tu carta ❄️</p>
+      <div class="progress-chip" id="progressChip">🎁 Regalos abiertos: 0/6</div>
+    </div>
+
+    <div class="tree-stage">
+      <svg class="tree-svg" viewBox="0 0 360 400" aria-label="Árbol de Navidad iluminado">
+        <defs>
+          <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3e2723" />
+            <stop offset="45%" stop-color="#6d4c41" />
+            <stop offset="100%" stop-color="#3e2723" />
+          </linearGradient>
+          <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1b7a43" />
+            <stop offset="100%" stop-color="#0b3b24" />
+          </linearGradient>
+          <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#269956" />
+            <stop offset="100%" stop-color="#114d30" />
+          </linearGradient>
+          <radialGradient id="starGrad" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#fffbeb" />
+            <stop offset="50%" stop-color="#ffd166" />
+            <stop offset="100%" stop-color="#f59e0b" />
+          </radialGradient>
+        </defs>
+
+        <rect x="156" y="332" width="48" height="58" rx="6" fill="url(#trunkGrad)" />
+        <path d="M180 202 L58 345 Q180 326 302 345 Z" fill="url(#pineDark)" />
+        <path d="M180 138 L78 266 Q180 248 282 266 Z" fill="url(#pineMid)" />
+        <path d="M180 72 L104 192 Q180 176 256 192 Z" fill="url(#pineDark)" />
+
+        <path d="M180 72 L144 128 Q163 118 180 128 Q197 118 216 128 Z" fill="#f8fafc" opacity="0.92" />
+        <path d="M118 172 Q145 158 180 166 Q215 158 242 172 Q212 167 180 176 Q148 167 118 172 Z" fill="#f8fafc" opacity="0.85" />
+        <path d="M90 252 Q132 234 180 244 Q228 234 270 252 Q226 245 180 258 Q134 245 90 252 Z" fill="#f8fafc" opacity="0.85" />
+        <path d="M68 334 Q122 314 180 325 Q238 314 292 334 Q236 326 180 340 Q124 326 68 334 Z" fill="#f8fafc" opacity="0.88" />
+
+        <path d="M132 150 Q180 174 228 150" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+        <path d="M108 228 Q180 262 252 228" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+        <path d="M84 308 Q180 348 276 308" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+
+        <circle cx="148" cy="168" r="8" fill="#ef4444" />
+        <circle cx="212" cy="172" r="8" fill="#38bdf8" />
+        <circle cx="122" cy="252" r="9" fill="#fbbf24" />
+        <circle cx="182" cy="244" r="9" fill="#f43f5e" />
+        <circle cx="242" cy="250" r="9" fill="#a855f7" />
+        <circle cx="102" cy="322" r="10" fill="#38bdf8" />
+        <circle cx="164" cy="316" r="10" fill="#fbbf24" />
+        <circle cx="218" cy="322" r="10" fill="#ef4444" />
+        <circle cx="268" cy="320" r="9" fill="#fbbf24" />
+
+        <g id="svgLights"></g>
+
+        <polygon class="star-glow"
+          points="180,14 192,42 222,45 199,64 206,93 180,77 154,93 161,64 138,45 168,42"
+          fill="url(#starGrad)" />
+      </svg>
+
+      <div class="snow-ground">
+        <div class="gifts-row">
+          <button class="gift-box-btn" data-gift="cine" style="--gift-color:#e11d48; --gift-dark:#9f1239; --ribbon-color:#ffd166;">
+            <div class="gift-box"><div class="gift-bow">🎀</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Cine</span>
+          </button>
+
+          <button class="gift-box-btn" data-gift="abrazos" style="--gift-color:#0284c7; --gift-dark:#075985; --ribbon-color:#fde047;">
+            <div class="gift-box"><div class="gift-bow">✨</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Abrazos</span>
+          </button>
+
+          <button class="gift-box-btn" data-gift="salida" style="--gift-color:#16a34a; --gift-dark:#166534; --ribbon-color:#fca5a5;">
+            <div class="gift-box"><div class="gift-bow">🎀</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Salida</span>
+          </button>
+
+          <button class="gift-box-btn" data-gift="besos" style="--gift-color:#9333ea; --gift-dark:#6b21a8; --ribbon-color:#fbcfe8;">
+            <div class="gift-box"><div class="gift-bow">💝</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Besos</span>
+          </button>
+
+          <button class="gift-box-btn" data-gift="antojo" style="--gift-color:#ea580c; --gift-dark:#9a3412; --ribbon-color:#fef08a;">
+            <div class="gift-box"><div class="gift-bow">🥐</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Antojo</span>
+          </button>
+
+          <button class="gift-box-btn" data-gift="paciencia" style="--gift-color:#0d9488; --gift-dark:#115e59; --ribbon-color:#fde68a;">
+            <div class="gift-box"><div class="gift-bow">🕊️</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Sin dramas</span>
+          </button>
+        </div>
+
+        <div class="secret-gift-wrap" id="secretGiftWrap">
+          <button class="gift-box-btn" data-gift="sorpresa" style="--gift-color:#d97706; --gift-dark:#78350f; --ribbon-color:#fffbeb;">
+            <div class="gift-box"><div class="gift-bow">👑</div><div class="gift-lid"></div><div class="gift-body"></div></div>
+            <span class="gift-tag">Regalo Sorpresa</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn-letter" id="openLetterBtn">✉️ Abrir tu carta</button>
+      <button class="btn-album" id="openAlbumBtn">📸 Nuestros recuerdos</button>
+    </div>
+  </div>
+
+  <!-- Modal Carta -->
+  <div class="modal-overlay" id="modalLetter">
+    <div class="letter-card">
+      <button class="close-btn" data-close="modalLetter">&times;</button>
+      <h2>Navidad y Año Nuevo contigo</h2>
+      <div class="letter-divider">✦ ✦ ✦</div>
+      <p>Mi amor,</p>
+      <p>
+        Quería hacer este pequeño rincón para desearte una Feliz Navidad y un próspero Año Nuevo. Gracias por acompañarme en cada momento de este año, espero que siga siendo así durante los próximos años que estemos juntos.
+      </p>
+      <p>
+        Este año ha sido increíble a tu lado, y no puedo esperar para crear más recuerdos juntos en el próximo año. Tal vez hubo discusiones y momentos difíciles, pero cada uno de ellos nos ha hecho más fuertes y más unidos. Estoy agradecido por cada sonrisa, cada abrazo y cada momento compartido contigo.
+      </p>
+      <p>
+        Que el año que empieza nos traiga salud, metas cumplidas, viajes, risas y muchos momentos más para compartir juntos. Y estar aquí para ti en cada paso del camino, apoyándote y amándote más cada día.
+      </p>
+      <div class="signature">
+        Con todo mi amor,
+        <span>Tu futuro esposo ❤️</span>
+      </div>
+      <div class="hearts">🎄 ✨ 🥂 ✨ 🎆</div>
+    </div>
+  </div>
+
+  <!-- Modal Recompensa -->
+  <div class="modal-overlay" id="modalReward">
+    <div class="reward-card">
+      <button class="close-btn" data-close="modalReward">&times;</button>
+      <div class="reward-emoji" id="rewardEmoji">🎬</div>
+      <div class="reward-badge" id="rewardBadge">Regalo Abierto • Cupón Válido</div>
+      <div class="reward-stamp" id="rewardStamp">Canjeado el —</div>
+      <h3 id="rewardTitle">Título</h3>
+      <p id="rewardDesc">Descripción</p>
+      <div class="reward-code" id="rewardCode">CANJEAR</div>
+      <button class="copy-coupon-btn" id="copyCouponBtn" type="button">Copiar cupón</button>
+    </div>
+  </div>
+
+  <!-- Modal Álbum de Fotos -->
+  <div class="modal-overlay" id="modalAlbum">
+    <div class="album-card">
+      <button class="close-btn" data-close="modalAlbum">&times;</button>
+      <h3>Nuestros recuerdos</h3>
+      <div class="polaroid">
+        <div class="polaroid-frame" id="polaroidFrame">
+          <img id="albumImg" src="fotos/foto1.jpg" alt="Recuerdo juntos" />
+        </div>
+        <div class="polaroid-caption" id="albumCaption">Nuestro momento favorito</div>
+      </div>
+      <div class="album-nav">
+        <button type="button" id="prevPhotoBtn">← Anterior</button>
+        <span class="album-counter" id="albumCounter">1 / 3</span>
+        <button type="button" id="nextPhotoBtn">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function createSnowflakes() {
+      for (let i = 0; i < 60; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = Math.random() > 0.5 ? '❄' : '•';
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 14 + 8) + 'px';
+        flake.style.opacity = Math.random() * 0.8 + 0.2;
+        flake.style.animationDuration = (Math.random() * 6 + 5) + 's';
+        flake.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(flake);
+      }
+    }
+
+    function addSvgLights() {
+      const group = document.getElementById('svgLights');
+      const colors = ['#ff4d6d', '#ffd166', '#4cc9f0', '#ffffff', '#ff9f1c'];
+      const coords = [
+        [164, 118], [198, 122], [134, 152], [226, 152],
+        [152, 198], [184, 206], [218, 198], [116, 232], [246, 232],
+        [136, 276], [176, 286], [222, 276], [262, 274],
+        [94, 306], [142, 332], [194, 336], [246, 332], [286, 306]
+      ];
+      coords.forEach(([cx, cy], i) => {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', cx);
+        c.setAttribute('cy', cy);
+        c.setAttribute('r', 4.5);
+        const color = colors[i % colors.length];
+        c.setAttribute('fill', color);
+        c.style.color = color;
+        c.classList.add('tree-light');
+        c.style.animationDelay = (Math.random() * 1.4).toFixed(2) + 's';
+        group.appendChild(c);
+      });
+    }
+
+    function launchConfetti() {
+      const colors = ['#ffd166', '#e11d48', '#38bdf8', '#22c55e', '#f472b6'];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti';
+        piece.style.left = (20 + Math.random() * 60) + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (Math.random() * 0.9 + 1.1) + 's';
+        piece.style.animationDelay = (Math.random() * 0.25) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2200);
+      }
+    }
+
+    /* Fuegos artificiales */
+    const fwCanvas = document.getElementById('fireworksCanvas');
+    const fwCtx = fwCanvas.getContext('2d');
+    let particles = [];
+    let fwTimer = 0;
+
+    function resizeFireworks() {
+      fwCanvas.width = window.innerWidth;
+      fwCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFireworks);
+    resizeFireworks();
+
+    function spawnBurst() {
+      const x = Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
+      const y = Math.random() * fwCanvas.height * 0.45 + 50;
+      const palette = ['#ffd166', '#ff4d6d', '#38bdf8', '#c084fc', '#4ade80'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 34; i++) {
+        const angle = (Math.PI * 2 * i) / 34;
+        const speed = Math.random() * 3.8 + 1.4;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, alpha: 1, color });
+      }
+    }
+
+    function loopFireworks() {
+      fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+      if (document.body.classList.contains('fireworks-mode')) {
+        fwTimer++;
+        if (fwTimer % 36 === 0) spawnBurst();
+      }
+      particles = particles.filter(p => p.alpha > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha *= 0.965;
+        fwCtx.globalAlpha = p.alpha;
+        fwCtx.fillStyle = p.color;
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+        fwCtx.fill();
+      }
+      fwCtx.globalAlpha = 1;
+      requestAnimationFrame(loopFireworks);
+    }
+    loopFireworks();
+
+    const sceneToggle = document.getElementById('sceneToggle');
+    const sceneLabel = document.getElementById('sceneLabel');
+    sceneToggle.addEventListener('click', () => {
+      const isFw = document.body.classList.toggle('fireworks-mode');
+      sceneToggle.setAttribute('aria-pressed', String(isFw));
+      sceneLabel.textContent = isFw ? 'Noche nevada' : 'Fuegos artificiales';
+      if (isFw) { spawnBurst(); spawnBurst(); }
+    });
+
+    /* Música vía YouTube IFrame API (Lauv - I Like Me Better) */
+    const YT_VIDEO_ID = 'BcqxLCWn-CE';
+    const musicToggle = document.getElementById('musicToggle');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      musicToggle.classList.toggle('playing', playing);
+      musicToggle.setAttribute('aria-pressed', String(playing));
+      musicIcon.textContent = playing ? '❚❚' : '♪';
+      musicLabel.textContent = playing ? 'Pausar' : 'I Like Me Better';
+    }
+
+    const ytTag = document.createElement('script');
+    ytTag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(ytTag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '1',
+        width: '1',
+        videoId: YT_VIDEO_ID,
+        playerVars: { autoplay: 0, loop: 1, playlist: YT_VIDEO_ID, controls: 0, playsinline: 1, rel: 0 },
+        events: {
+          onReady: (event) => { ytReady = true; event.target.setVolume(55); },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) setPlayingUI(true);
+            else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) setPlayingUI(false);
+          },
+          onError: () => { musicLabel.textContent = 'Error en YouTube'; setPlayingUI(false); }
+        }
+      });
+    };
+
+    musicToggle.addEventListener('click', () => {
+      if (!ytReady || !ytPlayer) { musicLabel.textContent = 'Cargando YouTube...'; return; }
+      if (!isPlaying) ytPlayer.playVideo();
+      else ytPlayer.pauseVideo();
+    });
+
+    /* Álbum de fotos */
+    const photos = [
+      { src: 'fotos/foto1.jpg', caption: 'Nuestro primer gran recuerdo juntos ❤️' },
+      { src: 'fotos/foto2.jpg', caption: 'Nuestra vez durmiendo juntos ✨' },
+      { src: 'fotos/foto3.png', caption: 'Por muchos años más a tu lado 🥂' }
+    ];
+    let photoIdx = 0;
+    const albumImg = document.getElementById('albumImg');
+    const polaroidFrame = document.getElementById('polaroidFrame');
+    const albumCaption = document.getElementById('albumCaption');
+    const albumCounter = document.getElementById('albumCounter');
+
+    function renderPhoto() {
+      const current = photos[photoIdx];
+      albumCaption.textContent = current.caption;
+      albumCounter.textContent = `${photoIdx + 1} / ${photos.length}`;
+      polaroidFrame.innerHTML = '';
+
+      const img = document.createElement('img');
+      img.src = current.src;
+      img.alt = current.caption;
+      img.onerror = () => {
+        polaroidFrame.innerHTML = `<div class="polaroid-fallback">Sube tu foto en <strong>${current.src}</strong> dentro de tu repo de GitHub Pages.</div>`;
+      };
+      polaroidFrame.appendChild(img);
+    }
+
+    document.getElementById('openAlbumBtn').addEventListener('click', () => {
+      renderPhoto();
+      document.getElementById('modalAlbum').classList.add('open');
+    });
+
+    document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+      photoIdx = (photoIdx - 1 + photos.length) % photos.length;
+      renderPhoto();
+    });
+
+    document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+      photoIdx = (photoIdx + 1) % photos.length;
+      renderPhoto();
+    });
+
+    const gifts = {
+      cine: { emoji: '🎬🍿', badge: 'Regalo Abierto • Cupón Válido', title: 'Noche de Cine', desc: 'Tú eliges la película, yo invito las canchitas y nos quedamos abrazados disfrutándola.', code: 'CANJEAR: Mándame captura y dime qué peli vemos' },
+      abrazos: { emoji: '🤗❤️', badge: 'Regalo Abierto • Cupón Válido', title: 'Abrazos Ilimitados', desc: 'Vale por abrazos largos y apretados cuando tú quieras, sin límite de tiempo.', code: 'CANJEAR: Solo ven y dime "quiero mi regalo"' },
+      salida: { emoji: '🍽️✨', badge: 'Regalo Abierto • Cupón Válido', title: 'Salida de Año Nuevo', desc: 'Una cita especial donde tú escoges el plan para comer o pasear.', code: 'CANJEAR: Elige el día y yo organizo todo' },
+      besos: { emoji: '😘💋', badge: 'Regalo Abierto • Cupón Válido', title: 'Lluvia de Besos', desc: 'Pase VIP para cobrar todos los besos que quieras, válido todo el año.', code: 'CANJEAR: Válido hoy y en los 365 días que vienen' },
+      antojo: { emoji: '🥐☕', badge: 'Regalo Extra • Cupón Válido', title: 'Desayuno o Antojo', desc: 'Vale por ese antojo dulce, salado o cafecito que te provoque sin pensarlo dos veces.', code: 'CANJEAR: Mándame qué se te antoja hoy' },
+      paciencia: { emoji: '🕊️💛', badge: 'Regalo Extra • Edición Especial', title: 'Vale Sin Dramas', desc: 'Comodín de paz, escucha y cero discusiones tontas para cuando necesites que baje un cambio.', code: 'CANJEAR: Válido en momentos de estrés' },
+      sorpresa: { emoji: '👑🥂', badge: 'Desbloqueado • Regalo Sorpresa', title: 'Cita Sorpresa del Año', desc: 'Abriste los 6 regalos: tienes una cita sorpresa planeada por mí de inicio a fin.', code: 'CANJEAR: ¡Sorpresa desbloqueada!' }
+    };
+
+    const STORAGE_KEY = 'navidad_6_regalos_abiertos_v1';
+    const DATES_KEY = 'navidad_6_regalos_fechas_v1';
+    const allGiftKeys = ['cine', 'abrazos', 'salida', 'besos', 'antojo', 'paciencia'];
+    const secretGiftWrap = document.getElementById('secretGiftWrap');
+    const progressChip = document.getElementById('progressChip');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const copyCouponBtn = document.getElementById('copyCouponBtn');
+    let currentCouponText = '';
+
+    function formatNow() {
+      return new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function loadOpenedDates() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(DATES_KEY) || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) { return {}; }
+    }
+
+    const openedDates = loadOpenedDates();
+
+    function syncProgressUI(set) {
+      const count = allGiftKeys.filter(k => set.has(k)).length;
+      const allDone = count === allGiftKeys.length;
+      progressChip.classList.toggle('complete', allDone);
+      progressChip.textContent = allDone ? '👑 Regalos abiertos: 6/6 • ¡Sorpresa lista!' : `🎁 Regalos abiertos: ${count}/6`;
+      openLetterBtn.classList.toggle('ready-pulse', allDone);
+      if (allDone) secretGiftWrap.classList.add('unlocked');
+    }
+
+    function loadOpenedGifts() {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (_) { saved = []; }
+      const set = new Set(Array.isArray(saved) ? saved : []);
+      document.querySelectorAll('.gift-box-btn').forEach(btn => {
+        if (set.has(btn.dataset.gift)) btn.classList.add('opened');
+      });
+      syncProgressUI(set);
+      return set;
+    }
+
+    const openedGifts = loadOpenedGifts();
+    const modalLetter = document.getElementById('modalLetter');
+    const modalReward = document.getElementById('modalReward');
+    const modalAlbum = document.getElementById('modalAlbum');
+
+    openLetterBtn.addEventListener('click', () => modalLetter.classList.add('open'));
+
+    copyCouponBtn.addEventListener('click', async () => {
+      if (!currentCouponText) return;
+      try {
+        await navigator.clipboard.writeText(currentCouponText);
+        copyCouponBtn.textContent = '✓ Copiado';
+      } catch (_) { copyCouponBtn.textContent = 'Listo para captura'; }
+      setTimeout(() => { copyCouponBtn.textContent = 'Copiar cupón'; }, 1800);
+    });
+
+    document.querySelectorAll('.gift-box-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.gift;
+        btn.classList.add('opened');
+        openedGifts.add(key);
+        if (!openedDates[key]) {
+          openedDates[key] = formatNow();
+          try { localStorage.setItem(DATES_KEY, JSON.stringify(openedDates)); } catch (_) {}
+        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedGifts])); } catch (_) {}
+        syncProgressUI(openedGifts);
+
+        launchConfetti();
+        const data = gifts[key];
+        setTimeout(() => {
+          document.getElementById('rewardEmoji').textContent = data.emoji;
+          document.getElementById('rewardBadge').textContent = data.badge;
+          document.getElementById('rewardStamp').textContent = `Canjeado el ${openedDates[key]}`;
+          document.getElementById('rewardTitle').textContent = data.title;
+          document.getElementById('rewardDesc').textContent = data.desc;
+          document.getElementById('rewardCode').textContent = data.code;
+          currentCouponText = `${data.title} — ${data.code}`;
+          copyCouponBtn.textContent = 'Copiar cupón';
+          modalReward.classList.add('open');
+        }, 380);
+      });
+    });
+
+    document.querySelectorAll('.close-btn').forEach(btn => {
+      btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open'));
+    });
+
+    [modalLetter, modalReward, modalAlbum].forEach(overlay => {
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('open'); });
+    });
+
+    createSnowflakes();
+    addSvgLights();
+  </script>
+</body>
+</html>
